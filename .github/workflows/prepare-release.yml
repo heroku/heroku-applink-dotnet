@@ -63,7 +63,9 @@ jobs:
           BUMP: ${{ inputs.bump }}
 
       - name: Update version
-        run: sed --in-place --regexp-extended "s~<Version>[^<]*</Version>~<Version>${NEW_VERSION}</Version>~" src/Heroku.AppLink/Heroku.AppLink.csproj
+        run: |
+          sed --in-place --regexp-extended "s~<Version>[^<]*</Version>~<Version>${NEW_VERSION}</Version>~" src/Heroku.AppLink/Heroku.AppLink.csproj
+          sed --in-place --regexp-extended "s~(internal const string Version = )\"[^\"]*\";~\1\"${NEW_VERSION}\";~" src/Heroku.AppLink/HerokuAppLink.cs
         env:
           NEW_VERSION: ${{ steps.new-version.outputs.version }}
 
