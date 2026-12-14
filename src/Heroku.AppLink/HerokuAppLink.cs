@@ -16,7 +16,7 @@ namespace Heroku.AppLink;
 /// <seealso href="https://devcenter.heroku.com/articles/heroku-applink">Heroku AppLink</seealso>
 public static class HerokuAppLink
 {
-    internal const string Version = "0.1.0";
+    internal const string Version = "2.0.0";
     internal const string UserAgent = "heroku-applink-dotnet/" + Version;
 
     /// <summary>
